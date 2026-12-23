@@ -37,6 +37,4 @@ Chào mừng bạn đến với kho ghi chú của mình! Đây là nơi tổng 
 # Về trang này
 
 - Đây là tài liệu mình tự note lại, một số thông tin có thể sai sót. Nếu bạn phát hiện lỗi hoặc cũng dùng Obsidian để viết thì có thể đóng góp bằng cách tạo PR ở [GitHub](https://github.com/chisphung/IT007_UIT)
-- Mình là Chí. Trang cá nhân của mình: [chisphung.github.io](https://chisphung.github.io/)
-
 > *"The only way to do great work is to love what you do."* (Steve Jobs)
