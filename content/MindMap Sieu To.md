@@ -1,1 +1,0 @@
-![[OS-Midterm-Mindmap.png]]
