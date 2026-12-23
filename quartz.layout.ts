@@ -1,12 +1,20 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
-// The sidebar: chapters in order, then labs, revision and past exams. The function is sent to
+// The sidebar: every folder in reading order. A name in the list matches the start of a file or
+// folder name; what is not listed follows, folders first, then by title. The function is sent to
 // the browser as text: it must use nothing defined outside itself, and no named inner function
 // (the build wraps those in a helper that does not exist in the browser).
 const explorer = Component.Explorer({
   sortFn: (a, b) => {
-    const order = ["Hệ-điều-hành", "IELTS", "Chương", "Thực-hành", "Ôn-tập", "Đề-thi"]
+    const order = [
+      ...["Hệ-điều-hành", "IELTS", "ZoneB_Dorm"],
+      ...["Chương", "Thực-hành", "Ôn-tập", "Đề-thi"],
+      ...["Listening", "Reading", "Writing", "Speaking", "Từ-vựng", "On-the-move"],
+      ...["Tìm-main-features", "Câu-tả-số-liệu", "Cấu-trúc", "Đề-theo-chủ-đề", "Đổi-cách-nói"],
+      ...["Bài-tập", "Ý-tưởng", "Bài-viết"],
+      ...["Part-1", "Part-2---Một-câu-chuyện", "Part-2---Đề-theo-chủ-đề"],
+    ]
     const [rankA, rankB] = [a, b]
       .map((node) => order.findIndex((name) => node.slugSegment.normalize("NFC").startsWith(name)))
       .map((found) => (found === -1 ? order.length : found))

@@ -1,8 +1,8 @@
 ---
 title: Kho ghi chú của mình
-description: Ghi chú môn Hệ điều hành (IT007) tại UIT và tài liệu tự học IELTS.
+description: Ghi chú môn Hệ điều hành (IT007) tại UIT, tài liệu tự học IELTS và kinh nghiệm ở ký túc xá khu B.
 ---
-Chào mừng bạn đến với kho ghi chú của mình! Đây là nơi tổng hợp tài liệu học tập và ghi chú ôn luyện.
+Chào mừng bạn đến với kho ghi chú của mình! Đây là nơi tổng hợp tài liệu học tập, ghi chú ôn luyện và vài kinh nghiệm sống ở làng đại học.
 
 # Hệ điều hành (IT007)
 
@@ -18,7 +18,21 @@ Chào mừng bạn đến với kho ghi chú của mình! Đây là nơi tổng 
 
 # IELTS
 
-- [[IELTS/index|Mục lục IELTS]]: ghi chú bốn kỹ năng, từ vựng và bài viết mẫu
+[![Bốn phần thi của IELTS: Listening, Reading, Writing và Speaking, kèm thời gian và số câu hỏi](IELTS/attachments/minh-hoa/ielts-bon-ky-nang.svg)](IELTS/index)
+
+- **[[IELTS/index|Bắt đầu từ đây]]**: IELTS là gì, điểm tính thế nào, nên học gì trước
+- [[IELTS/Listening/index|Listening]] và [[IELTS/Reading/index|Reading]]: cách làm từng dạng câu hỏi, bài đã giải
+- [[IELTS/Writing/index|Writing]]: 30 bài Task 1, 11 bài luận, ý tưởng cho 67 đề
+- [[IELTS/Speaking/index|Speaking]]: 49 đề Part 2, một câu chuyện dùng cho nhiều đề
+- [[IELTS/Từ vựng và ngữ pháp/index|Từ vựng và ngữ pháp]]
+
+# Ký túc xá khu B
+
+[![Ba chặng khi vào ký túc xá: trước khi đến, ngày nhận phòng và những ngày sau](ZoneB_Dorm/attachments/minh-hoa/ktx-nhung-ngay-dau.svg)](ZoneB_Dorm/index)
+
+- **[[ZoneB_Dorm/index|Sống ở ký túc xá khu B]]**: từ lúc đăng ký đến lúc ở ổn định, chọn phòng, xe buýt, gửi xe
+- [[ZoneB_Dorm/Ăn uống quanh làng đại học|Ăn uống quanh làng đại học]]: món nào, ở đâu, mấy điểm
+- [[ZoneB_Dorm/Tên đường trong làng đại học|Tên đường trong làng đại học]]: mỗi con đường mang tên ai
 
 # Về trang này
 

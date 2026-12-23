@@ -6,14 +6,15 @@ Ghi chú môn Hệ điều hành (IT007) ở Trường Đại học Công nghệ
 
 ## Có gì trong này
 
-| Thư mục                             | Nội dung                                                      |
-| ----------------------------------- | ------------------------------------------------------------- |
-| `content/Hệ điều hành/`             | Chín chương lý thuyết, mỗi chương một file                    |
-| `content/Hệ điều hành/Thực hành/`   | Năm bài lab, mã nguồn đã chạy thử                             |
-| `content/Hệ điều hành/Ôn tập/`      | Tóm tắt nhanh, flashcards, câu hỏi hay nhầm                   |
-| `content/Hệ điều hành/Đề thi/`      | Chín đề thi có đáp án và lời giải                             |
-| `content/IELTS/`                    | Ghi chú tự học IELTS                                          |
-| `illustrations/`                    | Chương trình vẽ các hình minh họa trong bài                   |
+| Thư mục                           | Nội dung                                                  |
+| --------------------------------- | --------------------------------------------------------- |
+| `content/Hệ điều hành/`           | Chín chương lý thuyết, mỗi chương một file                |
+| `content/Hệ điều hành/Thực hành/` | Năm bài lab, mã nguồn đã chạy thử                         |
+| `content/Hệ điều hành/Ôn tập/`    | Tóm tắt nhanh, flashcards, câu hỏi hay nhầm               |
+| `content/Hệ điều hành/Đề thi/`    | Chín đề thi có đáp án và lời giải                         |
+| `content/IELTS/`                  | Tự học IELTS: bốn kỹ năng, từ vựng, bài viết              |
+| `content/ZoneB_Dorm/`             | Kinh nghiệm ở ký túc xá khu B, ăn uống quanh làng đại học |
+| `illustrations/`                  | Chương trình vẽ các hình minh họa trong bài               |
 
 ## Đóng góp
 
@@ -30,12 +31,13 @@ npx quartz build --serve   # mở http://localhost:8080
 
 ## Vẽ lại hình minh họa
 
-Các hình trong `content/Hệ điều hành/attachments/minh-hoa/` được vẽ bằng Python. Số liệu trên hình (giản đồ Gantt, lỗi trang, thời gian chờ) do chương trình mô phỏng tính ra, không gõ tay.
+Các hình trong những thư mục `attachments/minh-hoa/` được vẽ bằng Python. Số liệu trên hình không gõ tay: giản đồ Gantt, lỗi trang, thời gian chờ do chương trình mô phỏng tính ra, còn số đề, số bài, điểm món ăn thì đọc từ chính các ghi chú.
 
 ```bash
 pip install fonttools
 python3 illustrations/draw.py            # vẽ lại tất cả
 python3 illustrations/draw.py ch04       # chỉ vẽ các hình của chương 4
+python3 illustrations/draw.py ielts      # chỉ vẽ các hình IELTS
 cd illustrations && python3 -m unittest discover -s tests -t .
 ```
 
