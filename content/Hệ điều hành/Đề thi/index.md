@@ -6,6 +6,8 @@ aliases:
 ---
 Mỗi đề gồm ảnh chụp câu hỏi, bảng đáp án nhanh và lời giải phần tự luận. Đáp án khoanh trong ảnh đã được đối chiếu với lý thuyết. Chỗ nào ảnh khoanh nhầm hoặc đề in sai thì có ghi chú màu vàng.
 
+Nguồn đề: kênh YouTube [Dương Computing](https://www.youtube.com/duongcomputing).
+
 # Giữa kỳ (chương 1 đến chương 4)
 
 | Đề                                                          | Trắc nghiệm | Bài định thời                      | Bài `fork()` |
