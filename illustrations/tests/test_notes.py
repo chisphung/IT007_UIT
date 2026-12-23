@@ -1,14 +1,18 @@
-"""The course notes: pictures described, links that resolve, no description Quartz would read as a size."""
+"""The notes on the site: pictures described, links that resolve, no description Quartz would read as a size."""
 import pathlib
 import re
 import unittest
 
 CONTENT = pathlib.Path(__file__).resolve().parents[2] / "content"
-COURSE = CONTENT / "Hệ điều hành"
-NOTES = sorted(COURSE.rglob("*.md"))
+SECTIONS = ("Hệ điều hành", "IELTS", "ZoneB_Dorm")
+EMPTY = {"Plan.md"}  # a draft with nothing in it yet, not on the site
+NOTES = [CONTENT / "index.md", *(p for name in SECTIONS for p in sorted((CONTENT / name).rglob("*.md")) if p.name not in EMPTY)]
 FENCE = re.compile(r"^[> \t]*```.*?^[> \t]*```", re.S | re.M)
 PICTURE = re.compile(r"!\[\[([^\]|]+?)(?:\\?\|([^\]]*))?\]\]")
 LINK = re.compile(r"(?<!!)\[\[([^\]|#\\]*)(?:#([^\]|\\]+))?")
+STYLED_LINK = re.compile(r"\[\[[^\]|]*\|[^\]]*[*`=][^\]]*\]\]")
+CROWDED_TITLE = re.compile(r"^((?:> ?){2,})\[!\w+\][+-]?([^\n]*)\n\1(?!\s*(?:$|[-*] |\d+\. ))([^\n]{0,40})", re.M)
+TABLE_HEAD = re.compile(r"^[> \t]*\|(.+)\|[ \t]*\n[> \t]*\|[ :|-]+\|[ \t]*$", re.M)
 
 
 def text(note):
@@ -55,12 +59,46 @@ class Notes(unittest.TestCase):
             with self.subTest(note=note.name):
                 self.assertNotRegex(text(note), r"(?<!!)\[\[#")
 
+    def test_links_are_styled_from_outside(self):
+        """Bold or code inside [[page|name]] cuts it in pieces, and the brackets show on the page."""
+        for note in NOTES:
+            with self.subTest(note=note.name):
+                self.assertEqual(STYLED_LINK.findall(text(note)), [])
+
+    def test_every_table_column_has_a_name(self):
+        for note in NOTES:
+            for head in TABLE_HEAD.findall(text(note)):
+                with self.subTest(note=note.name, head=head):
+                    self.assertNotIn("", [cell.strip() for cell in re.split(r"(?<!\\)\|", head)])
+
+    def test_titles_of_inner_callouts_stand_alone(self):
+        """In a callout inside another, a picture right under the title joins it, and shows even when the box is closed."""
+        for note in NOTES:
+            with self.subTest(note=note.name):
+                self.assertEqual(CROWDED_TITLE.findall(text(note)), [])
+
+    def test_quotes_in_tables_are_curly(self):
+        """Quartz curls straight quotes itself, and at the start of a cell it picks the closing one."""
+        for note in NOTES:
+            for row in re.findall(r"^[> \t]*\|.*$", text(note), re.M):
+                with self.subTest(note=note.name, row=row[:60]):
+                    self.assertNotIn('"', re.sub(r"\[\[.*?\]\]|`[^`]*`", "", row))
+
+    def test_quotes_in_callout_titles_are_curly(self):
+        """Quartz leaves the quotes in a callout title as they were typed."""
+        for note in NOTES:
+            for title in re.findall(r"^[> \t]*\[!\w+\][+-]?(.*)$", text(note), re.M):
+                with self.subTest(note=note.name, title=title):
+                    self.assertNotRegex(re.sub(r"`[^`]*`", "", title), "[\"']")
+
     def test_every_note_has_a_title_and_a_summary(self):
         for note in NOTES:
             with self.subTest(note=note.name):
                 head = note.read_text(encoding="utf-8").split("\n---\n", 1)[0]
                 self.assertRegex(head, r"(?m)^title: \S")
                 self.assertRegex(head, r"(?m)^description: \S")
+                for line in re.findall(r"(?m)^(?:title|description): (.+)$", head):
+                    self.assertNotIn(": ", line.strip("\"'") if line[0] not in "\"'" else "", "a second colon breaks the header")
 
 
 if __name__ == "__main__":

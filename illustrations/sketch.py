@@ -44,6 +44,16 @@ def text_width(text: str, size: float, font: str = "hand") -> float:
     return total * size / 1000
 
 
+def _closed_curve(points: list[Point]) -> str:
+    """A soft outline through every point (Catmull-Rom, written as Bezier curves)."""
+    n, d = len(points), f"M{points[0][0]:.1f} {points[0][1]:.1f}"
+    for i in range(n):
+        before, a, b, after = (points[(i + k) % n] for k in (-1, 0, 1, 2))
+        d += (f"C{a[0] + (b[0] - before[0]) / 6:.1f} {a[1] + (b[1] - before[1]) / 6:.1f} "
+              f"{b[0] - (after[0] - a[0]) / 6:.1f} {b[1] - (after[1] - a[1]) / 6:.1f} {b[0]:.1f} {b[1]:.1f}")
+    return d + "Z"
+
+
 class Sheet:
     def __init__(self, name: str, width: int, height: int, title: str, ruled: bool = True):
         self.name, self.width, self.height, self.title = name, width, height, title
@@ -136,6 +146,22 @@ class Sheet:
             d += (f"C{a[0] - k * r * math.sin(t0):.1f} {a[1] + k * r * math.cos(t0):.1f} "
                   f"{b[0] + k * r * math.sin(t1):.1f} {b[1] - k * r * math.cos(t1):.1f} {b[0]:.1f} {b[1]:.1f}")
         self.path(d, color, width)
+
+    def shape(self, points: list[Point], crayon: str = "", color: str = INK, width: float = 2.2, plain: str = "", smooth: bool = False, gap: float = 8) -> None:
+        """Any closed outline, coloured in like a box; `smooth` rounds it into a curve through the points."""
+        d = _closed_curve(points) if smooth else "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in points) + "Z"
+        if plain:
+            self._parts.append(f'<path d="{d}" fill="{plain}" stroke="none"/>')
+        if crayon:
+            left, top = min(x for x, _ in points), min(y for _, y in points)
+            wide, high = max(x for x, _ in points) - left, max(y for _, y in points) - top
+            key = f"c{len(self._parts)}"
+            self._parts.append(f'<clipPath id="{key}"><path d="{d}"/></clipPath>')
+            self._crayon(left, top, wide, high, crayon, gap, f' clip-path="url(#{key})"')
+        if smooth:
+            self.path(d, color, width)
+        else:
+            self.line(*points, points[0], color=color, width=width, wobble=1.3)
 
     def dot(self, x: float, y: float, r: float = 5, color: str = INK) -> None:
         self._parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{color}" stroke="{PAPER}" stroke-width="2"/>')

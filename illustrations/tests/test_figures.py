@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import draw
-from figures import FIGURES
+from figures import FIGURES, HOMES
 from figures.ch05 import CONSUMER, PRODUCER, run
 from figures.parts import number
 from sketch import Sheet, text_width
@@ -61,11 +61,17 @@ class Helpers(unittest.TestCase):
         sheet.curve((10, 10), (90, 10), 10, head=0)
         self.assertEqual(sheet.svg().count("<path"), 3)
 
-    def test_draw_writes_the_wanted_files(self):
+    def test_draw_writes_the_wanted_files_into_their_own_section(self):
         with tempfile.TemporaryDirectory() as folder:
-            self.assertEqual(draw.main(["belady"], Path(folder)), 0)
-            self.assertEqual([p.name for p in Path(folder).iterdir()], ["ch08-belady.svg"])
+            self.assertEqual(draw.main(["belady", "ktx-xe-buyt"], Path(folder)), 0)
+            self.assertEqual(sorted(str(p.relative_to(folder)) for p in Path(folder).rglob("*.svg")), [
+                "Hệ điều hành/attachments/minh-hoa/ch08-belady.svg",
+                "ZoneB_Dorm/attachments/minh-hoa/ktx-xe-buyt.svg",
+            ])
             self.assertEqual(draw.main(["no such figure"], Path(folder)), 1)
+
+    def test_every_section_with_figures_is_a_folder_of_notes(self):
+        self.assertEqual([home for home in HOMES if not (NOTES / home).is_dir()], [])
 
 
 if __name__ == "__main__":
