@@ -1,3 +1,19 @@
 @use "./base.scss";
 
 // put your custom CSS here!
+
+// Callout titles and links inside callouts: enough contrast to read in both themes.
+:root[saved-theme="light"] .callout .callout-title-inner > p {
+  color: color-mix(in oklab, var(--color) 50%, var(--dark));
+}
+
+:root[saved-theme="dark"] .callout {
+  .callout-title-inner > p {
+    color: color-mix(in oklab, var(--color) 60%, white);
+  }
+
+  a.internal,
+  a.external {
+    color: color-mix(in oklab, var(--secondary) 75%, white);
+  }
+}

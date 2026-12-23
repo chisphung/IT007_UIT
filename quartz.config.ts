@@ -15,9 +15,10 @@ const config: QuartzConfig = {
     analytics: {
       provider: "plausible",
     },
-    locale: "en-US",
-    baseUrl: "quartz.jzhao.xyz",
-    ignorePatterns: ["private", "templates", ".obsidian"],
+    locale: "vi-VN",
+    baseUrl: "it-007-uit.vercel.app",
+    // GenAI4E stays in the repository but is not on the site for now; delete it here to show it again
+    ignorePatterns: ["private", "templates", ".obsidian", "GenAI4E"],
     defaultDateType: "modified",
     theme: {
       fontOrigin: "googleFonts",
@@ -61,13 +62,15 @@ const config: QuartzConfig = {
       }),
       Plugin.SyntaxHighlighting({
         theme: {
-          light: "github-light",
-          dark: "github-dark",
+          light: "github-light-high-contrast",
+          dark: "github-dark-default",
         },
         keepBackground: false,
       }),
       Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }),
       Plugin.GitHubFlavoredMarkdown(),
+      // Obsidian shows a single line break as a line break; do the same here
+      Plugin.HardLineBreaks(),
       Plugin.TableOfContents(),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
       Plugin.Description(),
@@ -78,7 +81,14 @@ const config: QuartzConfig = {
       Plugin.AliasRedirects(),
       Plugin.ComponentResources(),
       Plugin.ContentPage(),
-      Plugin.FolderPage(),
+      Plugin.FolderPage({
+        // by name, so that chapter 2 comes before chapter 10 and exams go by year
+        sort: (a, b) =>
+          (a.frontmatter?.title ?? "").localeCompare(b.frontmatter?.title ?? "", "vi", {
+            numeric: true,
+            sensitivity: "base",
+          }),
+      }),
       Plugin.TagPage(),
       Plugin.ContentIndex({
         enableSiteMap: true,

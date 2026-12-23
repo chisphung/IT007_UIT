@@ -6,7 +6,7 @@ import { type FilePath } from "./path"
 
 const customComponents: Components = {
   table: (props) => (
-    <div class="table-container">
+    <div class="table-container" tabIndex={0}>
       <table {...props} />
     </div>
   ),

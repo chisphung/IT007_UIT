@@ -1,6 +1,21 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
+// The sidebar: chapters in order, then labs, revision and past exams. The function is sent to
+// the browser as text: it must use nothing defined outside itself, and no named inner function
+// (the build wraps those in a helper that does not exist in the browser).
+const explorer = Component.Explorer({
+  sortFn: (a, b) => {
+    const order = ["Hệ-điều-hành", "IELTS", "Chương", "Thực-hành", "Ôn-tập", "Đề-thi"]
+    const [rankA, rankB] = [a, b]
+      .map((node) => order.findIndex((name) => node.slugSegment.normalize("NFC").startsWith(name)))
+      .map((found) => (found === -1 ? order.length : found))
+    if (rankA !== rankB) return rankA - rankB
+    if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
+    return a.displayName.localeCompare(b.displayName, "vi", { numeric: true, sensitivity: "base" })
+  },
+})
+
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
@@ -9,8 +24,7 @@ export const sharedPageComponents: SharedLayout = {
   footer: Component.Footer({
     links: {
       GitHub: "https://github.com/chisphung/IT007_UIT",
-      //  GitHub: "https://github.com/"
-      // "Discord Community": "https://discord.gg/cRFFHYye7t",
+      "Trang cá nhân": "https://chisphung.github.io/",
     },
   }),
 }
@@ -19,7 +33,7 @@ export const sharedPageComponents: SharedLayout = {
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
-      component: Component.Breadcrumbs(),
+      component: Component.Breadcrumbs({ rootName: "Trang chủ" }),
       condition: (page) => page.fileData.slug !== "index",
     }),
     Component.ArticleTitle(),
@@ -39,7 +53,7 @@ export const defaultContentPageLayout: PageLayout = {
         { Component: Component.ReaderMode() },
       ],
     }),
-    Component.Explorer(),
+    explorer,
   ],
   right: [
     Component.Graph(),
@@ -50,7 +64,11 @@ export const defaultContentPageLayout: PageLayout = {
 
 // components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
+  beforeBody: [
+    Component.Breadcrumbs({ rootName: "Trang chủ" }),
+    Component.ArticleTitle(),
+    Component.ContentMeta(),
+  ],
   left: [
     Component.PageTitle(),
     Component.MobileOnly(Component.Spacer()),
@@ -63,7 +81,7 @@ export const defaultListPageLayout: PageLayout = {
         { Component: Component.Darkmode() },
       ],
     }),
-    Component.Explorer(),
+    explorer,
   ],
   right: [],
 }

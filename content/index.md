@@ -1,63 +1,28 @@
 ---
-title: Welcome
+title: Kho ghi chú của mình
+description: Ghi chú môn Hệ điều hành (IT007) tại UIT và tài liệu tự học IELTS.
 ---
-
-# 🌟 Welcome to My Digital Garden
-
 Chào mừng bạn đến với kho ghi chú của mình! Đây là nơi tổng hợp tài liệu học tập và ghi chú ôn luyện.
 
----
+# Hệ điều hành (IT007)
 
-## 🧭 Bản đồ kiến thức (Graph)
+[![Bản đồ môn học: chín chương nối với nhau và phần thi giữa kỳ, cuối kỳ](Hệ%20điều%20hành/attachments/minh-hoa/ban-do-mon-hoc.svg)](Hệ%20điều%20hành/index)
 
-- 📘 [[Hệ điều hành/Graph|Hệ điều hành Graph]]
-- 🧠 [[IELTS Graph]]
+- **[[Hệ điều hành/index|Bắt đầu từ đây]]**: mục lục chín chương lý thuyết
+- [[Hệ điều hành/Thực hành/index|Thực hành]]: năm bài lab, từ lệnh Linux đến semaphore
+- [[Hệ điều hành/Ôn tập/index|Ôn tập]]: tóm tắt nhanh, flashcards, câu hỏi hay nhầm
+- [[Hệ điều hành/Đề thi/index|Đề thi các năm]]: chín đề có đáp án và lời giải
 
----
+> [!tip] Sắp thi giữa kỳ?
+> Đọc [[Ôn nhanh Chương 1]], [[Ôn nhanh Chương 2|Chương 2]], [[Ôn nhanh Chương 3|Chương 3]], [[Ôn nhanh Chương 4|Chương 4]], sau đó làm thử [[2024-2025 - Giữa kỳ 1|đề giữa kỳ gần nhất]].
 
-## 📚 Hệ Điều Hành (Operating Systems)
+# IELTS
 
-### 📖 Lý Thuyết
+- [[IELTS/index|Mục lục IELTS]]: ghi chú bốn kỹ năng, từ vựng và bài viết mẫu
 
-| Chương | Nội dung |
-|--------|----------|
-| 1 | [[Chương 1 - Tổng quan về hệ điều hành]] |
-| 2 | [[Chương 2 - Cấu trúc hệ điều hành]] |
-| 3 | [[Chương 3 - Tiến trình]] |
-| 5 | [[Chương 5 - Đồng bộ tiến trình]] |
-| 6 | [[Chương 6 - Deadlock]] |
-| 7 | [[Chương 7 - Quản lý bộ nhớ]] |
-| 8 | [[Chương 8 - Bộ nhớ ảo]] |
-| 9 | [[Chương 9 - Hệ điều hành Linux và Windows]] |
+# Về trang này
 
-### 📁 Thư Mục
+- Đây là tài liệu mình tự note lại, một số thông tin có thể sai sót. Nếu bạn phát hiện lỗi hoặc cũng dùng Obsidian để viết thì có thể đóng góp bằng cách tạo PR ở [GitHub](https://github.com/chisphung/IT007_UIT)
+- Mình là Chí. Trang cá nhân của mình: [chisphung.github.io](https://chisphung.github.io/)
 
-- 🔬 [[Hệ điều hành/Thực hành|Thực hành]]
-- 📋 [[Hệ điều hành/Summarization|Summarization]]
-- ❌ [[Hệ điều hành/Common Errors|Common Errors]]
-- 🎴 [[Hệ điều hành/Flashcards|Flashcards]]
-- 📄 [[Hệ điều hành/Đề thi|Đề thi]]
-
----
-
-## 📝 IELTS
-
-### Kỹ năng chính
-
-- [[IELTS/Listening]]
-- [[IELTS/Reading]]
-- [[IELTS/Speaking]]
-- [[IELTS/Writing]]
-
-### Nền tảng & từ vựng
-
-- [[IELTS/Grammar]]
-- [[IELTS/Từ vựng đắt]]
-
----
-
-> *"The only way to do great work is to love what you do."* — Steve Jobs
-
-## Disclaimer
-
-- Đây là tài liệu mình tự note lại, một số thông tin có thể sai sót. Nếu bạn phát hiện lỗi hoặc cũng dùng Obsidian để viết thì có thể đóng góp bằng cách tạo PR ở GitHub.
+> *"The only way to do great work is to love what you do."* (Steve Jobs)
