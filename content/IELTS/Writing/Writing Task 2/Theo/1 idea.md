@@ -5,7 +5,7 @@ testimony (n): lời khai
 PTSD: Rối loạn căng thẳng sau sang chấn 
 abhorrent (a): ghê tởm
 heinous (a): tàn ác
-## Topic sentence -> Explanation -> Example -> Discuss -> Link
+## Topic sentence → Explanation → Example → Discuss → Link
 
 **The media should include more stories which report good news. To what extent do you agree or disagree**
 
@@ -19,7 +19,7 @@ To add further credence to my assertion, I note the negative impact on the media
 Firstly, the power to manipulate people's opinion of the news media is evident. Take, fore example, Hoang Son, who committed a mass murder murder against his own family. However, after he turned himself in a gave his testimony, countless articles started sharing about him being sexually assaulted as a child by his own father. He is believed to have been suffering from PTSD ever since. This, coupled with being pressured by his brother into giving up his rights to his rights to his family;s inheritance, forced him to commit such an abhorrent act. With the media depicting his as the victim, a large section of the public empathized with his henious act, directing their criticism towards the deaths. This example clearly underlines how much influence the media has on people's lives 
 
 
-## Counter-argument: Point -> Explain -> Counter
+## Counter-argument: Point → Explain → Counter
 
 - Some people say that we do not need printed newspapers anymore. To what extent do you agree or disagree 
 Granted, one might argue that traditional newspapers are obsolete. This is predicated on the assumption that anyone with a mobile phone or laptop with an access to the internet can easily keep abreast of what is happening in the world. However, this line of reasoning is not sound because it fails to factor in the unaffordability of the technological gadgets involved. Since large number of people are still living under the poverty line, it is unreasonable  to expect them to spend several hundreds of dollars on such devices and pay another amount every month to get access to online news. These people clearly rely on newspapers to find information about what is going on in their own communities and across the globe
@@ -28,7 +28,7 @@ Granted, one might argue that traditional newspapers are obsolete. This is predi
 - The best way to solve world's environmental problem is to increase the cost of fuel. Do you agree or disagree
 Of course, one might argue that increasing the prices of fueld could help solve environmental issues. This is predicated on the assumption that such a measure would force some people, especially money-conscious ones, to give up their private vehicles for public transport. This, according to this theory, ultimately results in less fuel being consumed and lower levels of toxic gases being released into the air. However, this line of reasoning is not sound because the amount of greenhouse gases emitted by personal vehicles is negligible, compared to that of industrial plants or even cow farts. This very fact renders the effects of increasing the price of petrol on the environment insignificant 
 
-## Topic sentence -> Explain -> Ack -> Counter
+## Topic sentence → Explain → Ack → Counter
 
 - Some people who have been in the prison become good citizens later, and it is often argued that these are the best people to talk to teenagers about the dangers of committing a crime. To what extent do you agree or disagree
 

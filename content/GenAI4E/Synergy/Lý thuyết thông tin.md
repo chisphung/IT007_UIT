@@ -1,3 +1,7 @@
+---
+aliases:
+  - "GenAI4E/Syngergy/Lý thuyết thông tin"
+---
 # Entropy - Đo độ không chắc chắn 
 
 ## 1. Tại sao cần entropy 

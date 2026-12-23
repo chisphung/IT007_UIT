@@ -1,3 +1,7 @@
+---
+aliases:
+  - "GenAI4E/Syngergy/Batch_estimator"
+---
 # 15. BATCH Estimator Foundation
 
 ## 15.1 Why do we need BATCH?

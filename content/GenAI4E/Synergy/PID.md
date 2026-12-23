@@ -1,6 +1,8 @@
 ---
 share_link: https://share.note.sx/k1y6p67s#x594BeeyQeqVVMpLon7TUVnb9O0S3S9+xxG5FPt229E
 share_updated: 2026-07-03T14:04:02+07:00
+aliases:
+  - "GenAI4E/Syngergy/PID"
 ---
 
 ## 0. What this paper is trying to answer
@@ -796,7 +798,7 @@ flowchart TD
     O --> PID
 ````
 
-Readmore [[Batch_estimator]]
+Readmore [[GenAI4E/Synergy/Batch_estimator|Batch_estimator]]
 
 ---
 

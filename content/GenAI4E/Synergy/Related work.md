@@ -1,6 +1,8 @@
 ---
 share_link: https://share.note.sx/p8mn2jg6#0bTw7e2+B75DR2mdxE83GH7p1YZjrPAd4O6tlM7/sp0
 share_updated: 2026-07-03T14:52:12+07:00
+aliases:
+  - "GenAI4E/Syngergy/Related work"
 ---
 # RDE
 

@@ -1,3 +1,7 @@
+---
+aliases:
+  - "IELTS/Writing/Writing Task 1/Real_IETLS_Exam/Forcast 1"
+---
 
 **The table below gives information and predictions about trends in the percentage of the population aged 65 and over in three different countries.** 
 Summarise the information by selecting and reporting the main features, and make comparisons where relevant.

@@ -65,8 +65,3 @@ Ronaldo
 - Background
 - Core
 - Conclusion
-
-----
-Good morning the student affair department, Im Phung Minh Chi, a computer engineering student at UIT-VNU. Today, I make this video to answer the question, why?, I fit this program. the answer is: I dont know 
-
-So, you can see that in my profile, the speaking score in the IELTS certificate is relatively low. Back to the highschool, when I was a student who is considered as a good english one. Tthen I took the IELTS exam for the entrance procedure in the university , I was very confident, so I didnt practice anything and yeah, this led to bad result. After that, although I got into UIT, however, I hate my score, I was always trying to hide it. But I also practice everyday, for my speaking skill, UIT also support me in this path, I've joined AUN summer camp, where I was a leader, and guess what? I brought the third prize for my team. Leading an international team was my proudest activity I have made. But I also need to build my professional profile, so I have postponted this kind of experience for a long time, to take time for competitions and scientific research, and I made it, I won the 2nd prize in an international competition called ICPR and was invited to contribute to the final paper (rank B. I also joined Ho Chi Minh AI challenge to gain experience, I have always in the leader role. And I think after this break, I also want to try the experience I have made. And I believe that, If I have a chance to join, I will bring wonderful contribution to our university. 

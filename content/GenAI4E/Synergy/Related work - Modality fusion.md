@@ -1,6 +1,8 @@
 ---
 share_link: https://share.note.sx/orbo0jfb#G6wO31QEeGIDjUDKza0zwT7PlZqu4Q23B4nVUjnsygg
 share_updated: 2026-07-03T18:03:05+07:00
+aliases:
+  - "GenAI4E/Syngergy/Related work - Modality fusion"
 ---
 1. Information-theoretic multimodal interaction
    - TCMax
