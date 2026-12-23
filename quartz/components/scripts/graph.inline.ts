@@ -357,7 +357,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     autoStart: false,
     autoDensity: true,
     backgroundAlpha: 0,
-    preference: "webgpu",
+    preference: "webgl", // with WebGPU the map stays empty
     resolution: window.devicePixelRatio,
     eventMode: "static",
   })
