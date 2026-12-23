@@ -85,6 +85,10 @@ export default (() => {
         <link rel="icon" href={iconPath} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
+        <meta
+          name="google-site-verification"
+          content="2ortqolgJvNkp3NdzXQihv893NZWf6U0ll2qgi4yUpE"
+        />
 
         {css.map((resource) => CSSResourceToStyleElement(resource, true))}
         {js
